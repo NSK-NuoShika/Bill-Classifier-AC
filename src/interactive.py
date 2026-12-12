@@ -1,12 +1,7 @@
-import datetime
 from pathlib import Path
-from platformdirs import user_desktop_dir
-from urlsyntax import is_valid_http_url
-from classify.classify import classify
 from config.config import get_config, save_config
+from core import vertify_url, start_classify
 from excel.excel_reader import AlipayExcelReader, WechatExcelReader
-from excel.excel_writer import ExcelWriter
-from model.bill import BillRecord
 from util.terminal import clear
 
 while True:
@@ -72,13 +67,10 @@ if reset == 1 or config.llm_base_url is None or config.llm_api_key is None or co
         print("请输入 BASE_URL：", end = '')
         url = input().strip()
 
-        try:
-            if not is_valid_http_url(url):
-                raise Exception
-            else:
-                config.llm_base_url = url
-                break
-        except:
+        if vertify_url(url):
+            config.llm_base_url = url
+            break
+        else:
             print('输入非法！')
 
     print("请输入 API_KEY：", end = '')
@@ -147,27 +139,7 @@ clear()
 
 print("分类中...")
 
-bill: list[BillRecord] = list()
-
-for exr in excel_lst:
-    exr.handel()
-    bill.extend(exr.read())
-
-times = 0
-while times < 3:
-    try:
-        cate_tup = classify(bill)
-        break
-    except:
-        times += 1
-
-for i in range(len(bill)):
-    bill[i].category = cate_tup[i]
-
-
-exw = ExcelWriter()
-exw.write(bill)
-exw.save(Path(user_desktop_dir()) / f'output_bill_classifier_{int(datetime.datetime.now().timestamp() * 1000)}.xlsx')
+start_classify(excel_lst)
 
 clear()
 
