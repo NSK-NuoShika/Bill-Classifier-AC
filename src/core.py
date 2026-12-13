@@ -41,4 +41,4 @@ def start_classify(excel_lst: list[AlipayExcelReader | WechatExcelReader],
         exw.save(
             Path(user_desktop_dir()) / f'output_bill_classifier_{int(datetime.datetime.now().timestamp() * 1000)}.xlsx')
     else:
-        exw.save(path)
+        exw.save(path / f'output_bill_classifier_{int(datetime.datetime.now().timestamp() * 1000)}.xlsx')
