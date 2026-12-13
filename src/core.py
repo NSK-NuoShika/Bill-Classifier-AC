@@ -9,7 +9,7 @@ from model.bill import BillRecord
 
 
 def vertify_url(url: str) -> bool:
-    if not is_valid_http_url(url):
+    if is_valid_http_url(url):
         return True
     else:
         return False
