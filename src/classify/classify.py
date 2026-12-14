@@ -3,7 +3,7 @@ from openai import OpenAI
 from model.bill import BillRecord
 from config.config import get_config
 
-BATCH_SIZE = 300
+BATCH_SIZE = 250
 
 # 分类函数
 def classify(bill: list[BillRecord], batch_size: int = BATCH_SIZE) -> list[str]:
@@ -15,6 +15,7 @@ def classify(bill: list[BillRecord], batch_size: int = BATCH_SIZE) -> list[str]:
         while times < 3:
             try:
                 result += _request(batch)
+                break
             except Exception as e:
                 times += 1
                 if times >= 3:
