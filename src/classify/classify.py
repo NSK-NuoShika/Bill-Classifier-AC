@@ -42,8 +42,8 @@ def _request(bill: list[BillRecord]) -> list[str]:
     result = literal_eval(response.choices[0].message.content)  #type: ignore
 
     # 格式非法
-    if not isinstance(result, tuple):
-        raise Exception('The result is not a tuple.')
+    if not isinstance(result, list):
+        raise Exception('The result is not a list.')
 
     # 长度非法
     if len(result) != len(bill):
