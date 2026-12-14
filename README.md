@@ -26,7 +26,7 @@ Bill-Classifier，即账单分类系统。支持交互式启动和命令行调�
 5. 启动程序。
 
    ```bash
-   python src/main.py
+   python src/interactive.py
    ```
 
 ## 注意
