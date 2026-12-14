@@ -7,10 +7,15 @@ from model.bill import BillRecord
 class WechatExcelReader:
     def __init__(self, path: Path) -> None:
         self.wb = load_workbook(path)
+        self._has_handel = False
 
 
     # 数据处理
-    def handel(self):
+    def handel(self) -> None:
+        # 幂等
+        if self._has_handel:
+            return
+
         ws = self.wb.worksheets[0]
 
         ws.delete_rows(1, 18)
@@ -21,6 +26,8 @@ class WechatExcelReader:
         ws.delete_cols(ord('H') - ord('A') + 1)
         ws.delete_cols(ord('G') - ord('A') + 1)
         ws.delete_cols(ord('B') - ord('A') + 1)
+
+        self._has_handel = True
 
 
     # 读取
@@ -55,10 +62,15 @@ class WechatExcelReader:
 class AlipayExcelReader:
     def __init__(self, path: str) -> None:
         self.wb = load_workbook(path)
+        self._has_handel = False
 
 
     # 数据处理
     def handel(self):
+        # 幂等
+        if self._has_handel:
+            return
+
         ws = self.wb.worksheets[0]
 
         ws.delete_rows(1, 24)
@@ -70,6 +82,8 @@ class AlipayExcelReader:
         ws.delete_cols(ord('H') - ord('A') + 1)
         ws.delete_cols(ord('D') - ord('A') + 1)
         ws.delete_cols(ord('B') - ord('A') + 1)
+
+        self._has_handel = True
 
 
     # 读取
